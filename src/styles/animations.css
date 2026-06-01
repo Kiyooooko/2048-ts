@@ -1,0 +1,74 @@
+/* ── Message overlay ── */
+.message-overlay {
+  display:         none;
+  position:        absolute;
+  inset:           0;
+  background:      rgba(8, 12, 18, 0.88);
+  backdrop-filter: blur(6px);
+  border-radius:   10px;
+  align-items:     center;
+  justify-content: center;
+  z-index:         100;
+  animation:       fadeIn 0.25s ease;
+}
+
+.msg-content { text-align: center; }
+
+.msg-content h2 {
+  font-size:      2.4rem;
+  font-weight:    800;
+  color:          #caf0f8;
+  letter-spacing: -1px;
+  margin-bottom:  8px;
+}
+
+.msg-content p {
+  font-size:     0.95rem;
+  color:         #58a6ff;
+  opacity:       0.85;
+  margin-bottom: 20px;
+}
+
+.msg-content button {
+  background:     var(--accent);
+  color:          #03045e;
+  border:         none;
+  border-radius:  var(--radius);
+  padding:        10px 22px;
+  font-family:    inherit;
+  font-size:      0.85rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor:         pointer;
+  margin:         0 5px;
+  transition:     background 0.15s, transform 0.1s;
+}
+
+.msg-content button:hover  { background: var(--accent-hover); }
+.msg-content button:active { transform: scale(0.96); }
+
+/* ── Animations ── */
+@keyframes tileAppear {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes tileMerge {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scorePopIn {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-6px) scale(1.15); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.score-pop { animation: scorePopIn 0.3s ease; }
