@@ -2,7 +2,7 @@
   "name": "2048-game",
   "version": "1.0.0",
   "scripts": {
-    "build": "tsc && cp src/index.html dist/index.html",
+    "build": "tsc && cp src/index.html dist/index.html && cp -r src/styles dist/styles",
     "start": "npm run build && serve dist",
     "dev": "tsc --watch",
     "test": "jest"
