@@ -31,4 +31,6 @@ body {
   align-items:     center;
   padding:         24px 16px 40px;
   user-select:     none;
+  overflow:        hidden;
+  touch-action:    none;
 }
