@@ -70,7 +70,12 @@ export class App {
     this.container.addEventListener('touchstart', (e: TouchEvent) => {
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
-    }, { passive: true });
+      e.preventDefault();
+    }, { passive: false });
+
+    this.container.addEventListener('touchmove', (e: TouchEvent) => {
+      e.preventDefault();
+    }, { passive: false });
 
     this.container.addEventListener('touchend', (e: TouchEvent) => {
       const dx = e.changedTouches[0].clientX - startX;
@@ -83,7 +88,7 @@ export class App {
       } else {
         this.applyDirection(dy > 0 ? 'down' : 'up');
       }
-    }, { passive: true });
+    }, { passive: false });
   }
 
   private bindButtons(): void {
